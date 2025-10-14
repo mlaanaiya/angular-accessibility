@@ -28,6 +28,10 @@ export class ContactComponent implements OnDestroy{
     email: '',
     phone: '',
     comment: '',
+    subject: '',
+    preferredContact: 'email',
+    newsletterOptIn: false,
+    termsAccepted: false,
   };
 
   submitted = false;
@@ -53,6 +57,10 @@ export class ContactComponent implements OnDestroy{
       email: '',
       phone: '',
       comment: '',
+      subject: '',
+      preferredContact: 'email',
+      newsletterOptIn: false,
+      termsAccepted: false,
     };
     this.submitted = false;
   }
