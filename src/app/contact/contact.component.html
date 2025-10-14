@@ -1,6 +1,6 @@
 <app-two-panel-layout
   ariaLabel="Contact Us Form"
-  ariaLiveSetting="assertive"
+  ariaLiveSetting="polite"
 >
   <img
     left-wrapper
@@ -11,24 +11,36 @@
     @if(!submitted) {
     <div class="form-wrapper">
       <h3>We'd Love to Hear from You</h3>
-      <p>Please fill out the form below to let us know how we can help.</p>
-      <fieldset>
-        <form #contactForm="ngForm">
+      <form
+        #contactForm="ngForm"
+        (ngSubmit)="submitForm(model)"
+        novalidate
+        aria-describedby="contact-form-help"
+      >
+        <p id="contact-form-help">
+          Please fill out the form below to let us know how we can help.
+        </p>
+
+        <fieldset>
+          <legend>Your details</legend>
+
           <div class="form-group">
             <label for="name">Full name</label>
             <input
               type="text"
               id="name"
-              [(ngModel)]="model.fullName"
               name="full_name"
-              value=""
+              [(ngModel)]="model.fullName"
+              autocomplete="name"
               required
               #full_name="ngModel"
+              [attr.aria-invalid]="full_name.touched && full_name.invalid ? 'true' : null"
             />
             @if (full_name.touched && full_name.invalid) {
-            <div class="alert alert-danger">Name is required</div>
+            <div class="alert alert-danger" aria-live="polite">Name is required</div>
             }
           </div>
+
           <div class="form-group">
             <label for="email">Email</label>
             <input
@@ -36,12 +48,13 @@
               id="email"
               name="email_address"
               [(ngModel)]="model.email"
-              value=""
+              autocomplete="email"
               required
               #email_address="ngModel"
+              [attr.aria-invalid]="email_address.touched && email_address.invalid ? 'true' : null"
             />
             @if (email_address.touched && email_address.invalid) {
-            <div class="alert alert-danger">Email is required</div>
+            <div class="alert alert-danger" aria-live="polite">Email is required</div>
             }
           </div>
 
@@ -52,8 +65,42 @@
               id="phone"
               name="phone_number"
               [(ngModel)]="model.phone"
-              value=""
+              autocomplete="tel"
+              inputmode="tel"
+              [required]="model.preferredContact === 'phone'"
+              aria-describedby="phone-hint"
+              #phone_number="ngModel"
+              [attr.aria-invalid]="phone_number.touched && phone_number.invalid ? 'true' : null"
             />
+            <div id="phone-hint">Required if you choose Phone as contact method.</div>
+            @if (phone_number.touched && phone_number.invalid) {
+            <div class="alert alert-danger" aria-live="polite">Phone is required when Phone is selected</div>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select
+              id="subject"
+              name="subject"
+              [(ngModel)]="model.subject"
+              required
+              #subject="ngModel"
+              [attr.aria-invalid]="subject.touched && subject.invalid ? 'true' : null"
+            >
+              <option value="" disabled selected>Select a subject</option>
+              <option value="support">Support</option>
+              <option value="sales">Sales</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+            @if (subject.touched && subject.invalid) {
+            <div class="alert alert-danger" aria-live="polite">Subject is required</div>
+            }
           </div>
 
           <div class="form-group">
@@ -64,23 +111,82 @@
               [(ngModel)]="model.comment"
               required
               #text_comment="ngModel"
+              rows="5"
+              [attr.aria-invalid]="text_comment.touched && text_comment.invalid ? 'true' : null"
             ></textarea>
             @if (text_comment.touched && text_comment.invalid) {
-            <div class="alert alert-danger">Comment is required</div>
+            <div class="alert alert-danger" aria-live="polite">Comment is required</div>
             }
           </div>
+        </fieldset>
 
-          <button
-            appJlpBorderButton
-            [disabled]="contactForm.invalid"
-            type="submit"
-            name="submit"
-            (click)="submitForm(model)"
-          >
-            Submit
-          </button>
-        </form>
-      </fieldset>
+        <fieldset>
+          <legend>Preferences</legend>
+
+          <fieldset>
+            <legend>Preferred contact method</legend>
+            <div class="form-group">
+              <input
+                type="radio"
+                id="pref-email"
+                name="preferred_contact"
+                [value]="'email'"
+                [(ngModel)]="model.preferredContact"
+                required
+                #preferred_contact="ngModel"
+              />
+              <label for="pref-email">Email</label>
+            </div>
+            <div class="form-group">
+              <input
+                type="radio"
+                id="pref-phone"
+                name="preferred_contact"
+                [value]="'phone'"
+                [(ngModel)]="model.preferredContact"
+              />
+              <label for="pref-phone">Phone</label>
+            </div>
+            @if (preferred_contact.touched && preferred_contact.invalid) {
+            <div class="alert alert-danger" aria-live="polite">Please choose a contact method</div>
+            }
+          </fieldset>
+
+          <div class="form-group">
+            <input
+              type="checkbox"
+              id="newsletter"
+              name="newsletter"
+              [(ngModel)]="model.newsletterOptIn"
+            />
+            <label for="newsletter">Subscribe to our newsletter</label>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              [(ngModel)]="model.termsAccepted"
+              required
+              #terms="ngModel"
+            />
+            <label for="terms">I agree to the terms</label>
+            @if (terms.touched && terms.invalid) {
+            <div class="alert alert-danger" aria-live="polite">You must accept the terms</div>
+            }
+          </div>
+        </fieldset>
+
+        <button
+          appJlpBorderButton
+          [disabled]="contactForm.invalid"
+          type="submit"
+          name="submit"
+        >
+          Submit
+        </button>
+      </form>
     </div>
     } @else if (!loading) {
     <div class="form-wrapper">
@@ -89,8 +195,8 @@
       <button appJlpBorderButton (click)="clearForm()">Send Another</button>
     </div>
     } @else {
-    <div class="form-wrapper-spinner">
-      <mat-spinner aria-label="Email Sending"></mat-spinner>
+    <div class="form-wrapper-spinner" role="status" aria-live="polite">
+      <mat-spinner aria-hidden="true"></mat-spinner>
       <h3>Your message is being sent...</h3>
     </div>
     }

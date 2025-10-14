@@ -42,6 +42,10 @@ export class CartComponent {
     email: '',
     phone: '',
     comment: '',
+    subject: '',
+    preferredContact: 'email',
+    newsletterOptIn: false,
+    termsAccepted: false,
   };
   submitted = false;
   loading = false;
