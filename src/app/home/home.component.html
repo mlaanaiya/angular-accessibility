@@ -1,13 +1,119 @@
-<section
-  aria-label="Store Logo and Motto"
->
-  <h2 class="visually-hidden">Store Logo and Motto</h2>
-  <app-hero-section [imageUrl]="homeImageUrl"/>
-  <app-sub-hero-logo>
-    <ng-container title>Because animals are people too.</ng-container>
-    <ng-container sub-title>And you can't be a people without accessories.</ng-container>
-  </app-sub-hero-logo>
-  <app-sub-section/>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__content">
+    <p class="hero__eyebrow">Restaurant X-BURGER</p>
+    <h1 id="hero-title">Burgers d'une autre dimension</h1>
+    <p class="hero__lead">
+      Embarquez pour une exp?rience street-food intergalactique : smash burgers en forme d'OVNI,
+      bao nuageux, bowls croustillants et desserts com?tes. Tout est pr?par? ? la minute dans un d?cor futuriste.
+    </p>
+    <div class="hero__actions">
+      <a class="btn" href="#menu">Explorer le menu</a>
+      <a class="btn btn--ghost" href="#order">R?server ou commander</a>
+    </div>
+    <ul class="hero__features">
+      <li *ngFor="let feature of heroFeatures">{{ feature }}</li>
+    </ul>
+  </div>
+  <div class="hero__visual" aria-hidden="true">
+    <div class="orb orb--primary"></div>
+    <div class="orb orb--secondary"></div>
+    <div class="hero__badge">
+      <span class="hero__badge-title">OVNI</span>
+      <span class="hero__badge-sub">Smash & Bao</span>
+    </div>
+  </div>
 </section>
 
+<section id="menu" class="menu" aria-labelledby="menu-title">
+  <div class="section-header">
+    <p class="section-eyebrow">Menu galactique</p>
+    <h2 id="menu-title">Choisissez votre orbite</h2>
+    <p class="section-lead">
+      Composez votre voyage culinaire : s?lectionnez votre pain (bao, smash ou ovni), ajoutez votre recette X,
+      puis boostez avec nos toppings et sauces luminescentes.
+    </p>
+  </div>
 
+  <div class="menu__grid">
+    <article class="menu-card" *ngFor="let section of menuSections">
+      <header>
+        <span class="menu-card__tag">{{ section.tag }}</span>
+        <h3>{{ section.title }}</h3>
+        <p class="menu-card__highlight">{{ section.highlight }}</p>
+      </header>
+      <p class="menu-card__description">{{ section.description }}</p>
+      <ul>
+        <li *ngFor="let item of section.items">{{ item }}</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="experience" aria-labelledby="experience-title">
+  <div class="section-header">
+    <p class="section-eyebrow">Exp?rience X</p>
+    <h2 id="experience-title">Plus qu'un burger, un voyage</h2>
+    <p class="section-lead">
+      Chez X-BURGER, chaque d?tail est calibr? pour vous propulser au-del? de l'orbite terrestre.
+      Des n?ons aux sauces, tout a ?t? pens? pour les explorateurs du go?t.
+    </p>
+  </div>
+
+  <div class="experience__grid">
+    <article class="experience-card" *ngFor="let highlight of experienceHighlights">
+      <h3>{{ highlight.title }}</h3>
+      <p>{{ highlight.description }}</p>
+    </article>
+  </div>
+</section>
+
+<section id="sweet" class="sweet" aria-labelledby="sweet-title">
+  <div class="section-header">
+    <p class="section-eyebrow">Desserts & Drinks</p>
+    <h2 id="sweet-title">Terminez en apesanteur</h2>
+    <p class="section-lead">
+      Milkshakes, smoothies et douceurs cosmiques pr?par?s ? la demande avec nos bases maison.
+    </p>
+  </div>
+
+  <div class="sweet__grid">
+    <article class="sweet-card" *ngFor="let sweet of sweetGalaxy">
+      <header>
+        <h3>{{ sweet.title }}</h3>
+        <span class="sweet-card__price">{{ sweet.price }}</span>
+      </header>
+      <ul>
+        <li *ngFor="let detail of sweet.details">{{ detail }}</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="order" class="order" aria-labelledby="order-title">
+  <div class="order__content">
+    <div>
+      <p class="section-eyebrow">Nous trouver</p>
+      <h2 id="order-title">Pr?ts pour l'atterrissage ?</h2>
+      <p class="section-lead">
+        42 Avenue des ?toiles, 75000 Paris ? M?tro Ligne X ? Station Galaxie.
+        Parking souterrain gratuit apr?s 19h.
+      </p>
+      <div class="order__hours">
+        <h3>Horaires de service</h3>
+        <ul>
+          <li *ngFor="let slot of hours">
+            <span>{{ slot.label }}</span>
+            <span>{{ slot.value }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="order__actions">
+      <h3>Commandes & ?v?nements</h3>
+      <ul>
+        <li *ngFor="let action of contactActions">{{ action }}</li>
+      </ul>
+      <a class="btn" href="mailto:contact@x-burger.fr">?crire ? l'?quipage</a>
+    </div>
+  </div>
+</section>

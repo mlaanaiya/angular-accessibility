@@ -1,81 +1,57 @@
-<header class="site-header">
-  <a
-    class="home-logo"
-    [routerLink]="['/' + ROUTE_TOKENS.home]"
-  ><img
-    alt="Home - Just like people pet boutique"
-    [src]="logoUrl"
-  /></a>
+<header class="site-header" [class.open]="isMenuOpen">
+  <div class="brand">
+    <a
+      class="brand-link"
+      [routerLink]="['/' + ROUTE_TOKENS.home]"
+      (click)="closeMenu()"
+    >
+      <span class="logo-text" aria-hidden="true">X<span>Burger</span></span>
+      <span class="brand-sub">Cuisine futuriste</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="primary-navigation"
+    >
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
   <nav
-    aria-label="Main"
+    id="primary-navigation"
+    aria-label="Navigation principale"
   >
     <ul>
       <li>
         <a
-          [routerLink]="[ '/' + ROUTE_TOKENS.home]"
-          routerLinkActive="selected-item"
+          class="nav-link"
+          [routerLink]="['/' + ROUTE_TOKENS.home]"
+          routerLinkActive="active"
           ariaCurrentWhenActive="page"
-          class="menu-option"
-        >Home</a>
+          (click)="closeMenu()"
+        >Accueil</a>
       </li>
-      <li
-        routerLinkActive="selected-item"
-      >
-        <button
-          role="link"
-          (click)="toggleMenu()"
-          (keydown.escape)="selectCategory('none')"
-          class="menu-option"
-          [attr.aria-expanded]="showMenu"
-        >Products
-          <span
-            [class.rotated-arrow-icon]="showMenu"
-            class="arrow-icon"
-          ></span></button>
-        <ul
-          [class.show-submenu]="showMenu"
-          class="collapsible-content"
-        >
-          @if(showMenu) {
-            @for(link of LINKS; track link.category){
-              <li
-                class="content-inner"
-                routerLinkActive="selected-sub-item"
-                ariaCurrentWhenActive="page"
-              >
-                <a
-                  class="link"
-                  [routerLink]="['/' + ROUTE_TOKENS.products, link.category]"
-                  [queryParams]="{ productId: link.firstProduct }"
-                  (click)="selectCategory(link.category)"
-                  (keydown.escape)="selectCategory('none')"
-                >
-                  {{ link.description }}
-                </a>
-              </li>
-            }
-          } @else {
-            <li [routerLink]="['/' + ROUTE_TOKENS.products]" tabindex="-1"></li>
-          }
-        </ul>
-      </li>
-      <li>
+      <li *ngFor="let link of primaryLinks">
         <a
-          [routerLink]="[ '/' + ROUTE_TOKENS.contact]"
-          routerLinkActive="selected-item"
-          ariaCurrentWhenActive="page"
-          class="menu-option"
-        >Contact</a>
+          *ngIf="link.type === 'anchor'; else routeLink"
+          class="nav-link"
+          [href]="link.href"
+          (click)="closeMenu()"
+        >{{ link.label }}</a>
+        <ng-template #routeLink>
+          <a
+            class="nav-link"
+            [routerLink]="['/' + link.route]"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >{{ link.label }}</a>
+        </ng-template>
       </li>
-      <li>
-        <a
-          [routerLink]="[ '/' + ROUTE_TOKENS.cart]"
-          routerLinkActive="selected-item"
-          ariaCurrentWhenActive="page"
-          queryParamsHandling="merge"
-          class="menu-option"
-        ><span class="total-items">{{ cartService.totalItems() }}</span>
-        <img src="../../assets/images/cart-icon.png" alt="Shopping Cart" /></a>
+      <li class="cta">
+        <a class="btn" href="#order" (click)="closeMenu()">Commander</a>
       </li>
     </ul>
   </nav>

@@ -1,8 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { LINKS } from '../models/category';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ROUTE_TOKENS } from '../models/route-tokens';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { CartService } from '../services/cart.service';
 
 @Component({
   standalone: true,
@@ -10,26 +9,27 @@ import { CartService } from '../services/cart.service';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   imports: [
+    CommonModule,
     RouterLink,
     RouterLinkActive,
   ]
 })
 export class HeaderComponent {
-  protected readonly cartService = inject(CartService);
-  showMenu = false;
-  readonly LINKS = LINKS;
   readonly ROUTE_TOKENS = ROUTE_TOKENS;
+  isMenuOpen = false;
 
-  readonly menuItemOne = 'Menu Item One';
-  readonly logoUrl = '../../assets/images/justlikepeople.png';
+  readonly primaryLinks = [
+    { label: 'Menu Galactique', href: '#menu', type: 'anchor' as const },
+    { label: 'Exp?rience X', href: '#experience', type: 'anchor' as const },
+    { label: 'Desserts & Drinks', href: '#sweet', type: 'anchor' as const },
+    { label: 'Contact', route: ROUTE_TOKENS.contact, type: 'route' as const },
+  ];
 
-  toggleMenu(){
-    this.showMenu = !this.showMenu;
-    console.log('menu was closed!');
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 
-  selectCategory(name: string){
-    this.showMenu = false;
-    console.log(name, ' was clicked!');
+  closeMenu(): void {
+    this.isMenuOpen = false;
   }
 }
